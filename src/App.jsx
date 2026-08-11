@@ -64,9 +64,9 @@ function OffersCard({ listing, suggestion, onAct }) {
     <Card title="Offers">
       {open.map((o) => (
         <div key={o.id} className="border border-line rounded-[--radius-card] p-3 mb-2 last:mb-0">
-          <div className="flex items-center gap-2 text-sm">
+          <div className="flex flex-wrap items-center gap-2 text-sm">
             <span className="font-medium">{o.buyer}</span>
-            <span>offers {inr(o.amount)}</span>
+            <span className="tnum">offers <span className="font-display font-semibold">{inr(o.amount)}</span></span>
             {suggestion && (o.amount < suggestion.lo
               ? <Badge tone="warn">{inr(suggestion.lo - o.amount)} below your suggested range</Badge>
               : <Badge tone="good">within your suggested range</Badge>)}
@@ -121,11 +121,11 @@ export default function App() {
       {listing && (
         <>
           <Card title={listing.item} footer={<Button variant="ghost" onClick={() => setOpenId(null)}>Back to listings</Button>}>
-            <div className="flex gap-2 text-sm items-center">
-              <span>Listed at {inr(listing.price)}</span>
-              <Badge tone="neutral">{listing.viewers} viewers</Badge>
-              <Badge tone="neutral">{listing.listedDaysAgo}d live</Badge>
-            </div>
+            <p className="text-sm text-ink-muted tnum">
+              Listed at <span className="font-medium text-ink">{inr(listing.price)}</span>
+              <span className="mx-1.5" aria-hidden>·</span>{listing.viewers} viewers
+              <span className="mx-1.5" aria-hidden>·</span>{listing.listedDaysAgo} days live
+            </p>
           </Card>
 
           {listing.retail == null && !listing.retailSkipped && (
