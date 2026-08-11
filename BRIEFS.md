@@ -64,4 +64,4 @@ not filled with invented sales. New chain step: competing supply (mock, labelled
 listings as different evidence from sold comps. New: condition evidence chips (bill,
 photos, dated purchase). The suggestion must land wherever the chain computes — no tuning
 mock factors to flatter the author's own ask. Outputs: updated prototype, WALKTHROUGH.md,
-then FIELD_NOTES.md with the test plan.
+then REFLECTION.md with the test plan.

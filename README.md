@@ -29,16 +29,20 @@ npm install
 npm run dev
 ```
 
-## Process artifacts (read in this order)
+## What is where
 
-| File | What it is |
-|------|-----------|
-| [CLAUDE.md](CLAUDE.md) | The scaffold's working rules — greybox discipline, honest copy |
+| File | What a reader finds |
+|------|---------------------|
+| [README.md](README.md) | This overview: the hypothesis, the prototype, how to run and deploy it |
+| [PROCESS.md](PROCESS.md) | First-person chronological log of the work, with the evidence file for each step |
+| [CLAUDE.md](CLAUDE.md) | The scaffold's working rules — greybox discipline, honest copy, brief format |
 | [BRIEFS.md](BRIEFS.md) | The five build briefs from the live session, in order |
 | [STRESS_TEST.md](STRESS_TEST.md) | Sceptical-panel attack on the hypothesis; 7 attacks + 8 prototype faults, verdict each |
 | [DIRECTIONS.md](DIRECTIONS.md) | Five alternative mechanisms, all nine directions ranked, top pick defended |
 | [WALKTHROUGH.md](WALKTHROUGH.md) | 6-minute presenting script |
-| [FIELD_NOTES.md](FIELD_NOTES.md) | Reflection: the author was the user in the prompt. Plus the 3-test plan |
+| [REFLECTION.md](REFLECTION.md) | Reflection: the author was the user in the prompt. Plus the 3-test plan |
+| [src/](src/) | The app: `App.jsx` (screens and mock data), `pricing.jsx` (reasoning chain and pricing cards) |
+| [src/components/](src/components/) | `ui.jsx` — the seven-component UI kit everything is built from |
 
 The commit history mirrors the session: scaffold → briefs → stress test → directions →
 refined prototype → field-test listing → notes.
@@ -51,5 +55,5 @@ Repository). Build command `npm run build`, output `dist/`. No env vars, no back
 ## Honest limits
 
 All depreciation factors, comparables, and competing-supply figures are mock and labelled
-as such. Nothing here claims validated accuracy; FIELD_NOTES.md lists what would need
+as such. Nothing here claims validated accuracy; REFLECTION.md lists what would need
 real-user testing and what needs transaction data.

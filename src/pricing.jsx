@@ -56,32 +56,47 @@ export function priceFeedback(price, s) {
 export function SuggestionCard({ listing, loading, onOpenComp }) {
   const [open, setOpen] = useState(false);
   const s = suggest(listing);
-  if (loading) return <Card title="Suggested price"><p className="text-sm text-ink-muted">Working out a range from this listing's details…</p></Card>;
+  if (loading) return (
+    <Card title="Suggested price">
+      <div className="animate-pulse space-y-2">
+        <div className="h-8 w-44 rounded-lg bg-paper" />
+        <p className="text-sm text-ink-muted">Working out a range from this listing's details…</p>
+      </div>
+    </Card>
+  );
   if (!s) return null;
   return (
     <Card title="Suggested price" footer={<Button variant="ghost" onClick={() => setOpen(!open)}>{open ? "Hide the working" : "How we got here"}</Button>}>
-      <div className="flex items-center gap-2">
-        <span className="text-lg font-semibold">{inr(s.lo)}–{inr(s.hi)}</span>
+      <div className="font-display font-bold text-3xl tracking-tight whitespace-nowrap">{inr(s.lo)}–{inr(s.hi)}</div>
+      <div className="mt-2">
         {s.hasComps
-          ? <Badge tone="neutral">checked against sold items</Badge>
+          ? <Badge tone="accent">checked against sold items</Badge>
           : <Badge tone="warn">low confidence — based on retail and condition only</Badge>}
       </div>
-      {!s.hasComps && <p className="text-xs text-ink-muted mt-1">No similar sold items in this category yet, so the range is wider. We never fill the gap with made-up sales.</p>}
+      {!s.hasComps && <p className="text-[13px] text-ink-muted mt-2 leading-snug">No similar sold items in this category yet, so the range is wider. We never fill the gap with made-up sales.</p>}
       {open && (
-        <div className="mt-3 space-y-2">
-          {s.steps.map((st, i) => (
-            <div key={i} className="flex items-start justify-between gap-3 text-sm border-b border-line last:border-0 pb-2">
-              <div>
-                <span className="font-medium">{i + 1}. {st.label}</span><span className="text-ink-muted"> — {st.value}</span>
-                {st.chips && <div className="flex gap-1 mt-1">{st.chips.map((c) => <Badge key={c} tone="good">{c}</Badge>)}</div>}
-              </div>
-              <Badge tone="neutral">{st.source}</Badge>
-            </div>
-          ))}
+        <div className="mt-4">
+          <ol className="space-y-0">
+            {s.steps.map((st, i) => (
+              <li key={i} className="grid grid-cols-[1.75rem_1fr] gap-x-3 py-2.5 border-b border-line last:border-0 text-sm">
+                <span className="font-display font-semibold text-ink-muted tnum mt-px" aria-hidden>{i + 1}</span>
+                <div className="min-w-0">
+                  <div className="font-medium">{st.label}</div>
+                  <div className="text-ink-muted tnum">{st.value}</div>
+                  <div className="flex flex-wrap gap-1.5 mt-1.5 items-center">
+                    {st.chips?.map((c) => <Badge key={c} tone="good">{c}</Badge>)}
+                    <span className="text-[11px] uppercase tracking-wider text-ink-muted">{st.source}</span>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
           {s.hasComps && (
-            <Table cols={["Sold comparable", "Condition", "Sold for", "When", ""]}
-              rows={listing.comps.map((c) => [c.item, c.cond, inr(c.sold), c.when,
-                <Button variant="ghost" onClick={() => onOpenComp(c)}>View</Button>])} />
+            <div className="mt-3">
+              <Table cols={["Sold comparable", "Condition", "Sold for", "When", ""]}
+                rows={listing.comps.map((c) => [c.item, c.cond, inr(c.sold), c.when,
+                  <Button variant="ghost" onClick={() => onOpenComp(c)}>View</Button>])} />
+            </div>
           )}
         </div>
       )}
