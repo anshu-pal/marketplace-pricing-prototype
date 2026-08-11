@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+/* Greybox tokens: neutral scale + ONE accent. Prototype clothes, deliberately plain. */
+@theme {
+  --color-ink: #16181d;
+  --color-ink-muted: #5c6470;
+  --color-paper: #f7f8fa;
+  --color-card: #ffffff;
+  --color-line: #e3e6ea;
+  --color-accent: #2557d6;      /* single accent: actions + focus */
+  --color-good: #1a7f4b;
+  --color-warn: #b45309;
+  --color-bad: #b91c1c;
+  --radius-card: 12px;
+}
+body { background: var(--color-paper); color: var(--color-ink); font-family: ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
